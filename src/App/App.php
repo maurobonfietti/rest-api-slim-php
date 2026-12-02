@@ -7,6 +7,8 @@ use App\Middleware\Cors;
 use DI\ContainerBuilder;
 use Slim\App;
 use Slim\Factory\AppFactory;
+use Slim\Middleware\ContentLengthMiddleware;
+use Slim\Middleware\MethodOverrideMiddleware;
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
@@ -33,15 +35,19 @@ return static function (): App {
     AppFactory::setContainer($container);
     $app = AppFactory::create();
 
-    // Middleware runs last-added-first: errors wrap CORS, which wraps routing.
-    $app->addBodyParsingMiddleware();
+    // Middleware runs last-added-first: Content-Length wraps errors, which wrap
+    // CORS, body parsing, method override (needs the parsed body) and routing.
+    // Method override and Content-Length were built into Slim 3.
     $app->addRoutingMiddleware();
+    $app->add(new MethodOverrideMiddleware());
+    $app->addBodyParsingMiddleware();
     $app->add(new Cors($app->getResponseFactory()));
     $displayErrorDetails = (bool) $container->get('settings')['displayErrorDetails'];
     $errorMiddleware = $app->addErrorMiddleware($displayErrorDetails, true, true);
     $errorMiddleware->setDefaultErrorHandler(
         new ApiError($app->getResponseFactory())
     );
+    $app->add(new ContentLengthMiddleware());
 
     (require __DIR__ . '/Routes.php')($app);
 

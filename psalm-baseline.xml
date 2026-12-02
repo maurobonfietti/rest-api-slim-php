@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.21.0@1a665f0114bd40cf12ad57a1a82066549d92f1b6">
+<files psalm-version="7.11.0@9e0d0f88bc0a4233357a9aeb4b32da060644e196">
   <file src="src/Controller/BaseController.php">
     <UnusedClass>
       <code><![CDATA[BaseController]]></code>
@@ -158,9 +158,7 @@
       <code><![CDATA[ApiError]]></code>
     </UnusedClass>
     <UnusedParam>
-      <code><![CDATA[$displayErrorDetails]]></code>
       <code><![CDATA[$logErrorDetails]]></code>
-      <code><![CDATA[$logErrors]]></code>
       <code><![CDATA[$request]]></code>
     </UnusedParam>
   </file>
