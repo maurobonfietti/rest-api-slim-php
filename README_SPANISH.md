@@ -21,7 +21,7 @@ También puedes leerlo en inglés [README IN ENGLISH](README.md).
 Las principales tecnologías utilizadas en este proyecto son:
 
 - PHP 8.6
-- Slim 3
+- Slim 4
 - MySQL
 - Redis
 - dotenv

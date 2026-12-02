@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use Slim\Http\Request;
+use Slim\Http\ServerRequest as Request;
 use Slim\Http\Response;
 
 final class DefaultController extends BaseController
 {
-    private const string API_VERSION = '2.30.0';
+    private const string API_VERSION = '2.31.0';
 
     public function getHelp(Request $request, Response $response): Response
     {

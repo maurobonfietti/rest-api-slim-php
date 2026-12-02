@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../../src/App/App.php';
+$app = (require __DIR__ . '/../../src/App/App.php')();
+$container = $app->getContainer();
 
 try {
     $db = $container->get('settings')['db'];

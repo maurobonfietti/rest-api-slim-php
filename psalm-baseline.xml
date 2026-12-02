@@ -133,16 +133,6 @@
       <code><![CDATA[User]]></code>
     </UnusedClass>
   </file>
-  <file src="src/Exception/Auth.php">
-    <UnusedClass>
-      <code><![CDATA[Auth]]></code>
-    </UnusedClass>
-  </file>
-  <file src="src/Exception/Base.php">
-    <UnusedClass>
-      <code><![CDATA[Base]]></code>
-    </UnusedClass>
-  </file>
   <file src="src/Exception/NotFound.php">
     <UnusedClass>
       <code><![CDATA[NotFound]]></code>
@@ -164,21 +154,22 @@
     </UnusedClass>
   </file>
   <file src="src/Handler/ApiError.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function __invoke(]]></code>
-    </MissingOverrideAttribute>
     <UnusedClass>
       <code><![CDATA[ApiError]]></code>
     </UnusedClass>
+    <UnusedParam>
+      <code><![CDATA[$logErrorDetails]]></code>
+      <code><![CDATA[$request]]></code>
+    </UnusedParam>
   </file>
   <file src="src/Middleware/Auth.php">
     <UnusedClass>
       <code><![CDATA[Auth]]></code>
     </UnusedClass>
   </file>
-  <file src="src/Middleware/Base.php">
+  <file src="src/Middleware/Cors.php">
     <UnusedClass>
-      <code><![CDATA[Base]]></code>
+      <code><![CDATA[Cors]]></code>
     </UnusedClass>
   </file>
   <file src="src/Repository/BaseRepository.php">

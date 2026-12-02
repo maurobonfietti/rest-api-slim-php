@@ -21,7 +21,7 @@ You can also read this [README IN SPANISH](README_SPANISH.md).
 The leading technologies used in this project are:
 
 - PHP 8.6
-- Slim 3
+- Slim 4
 - MySQL
 - Redis
 - dotenv

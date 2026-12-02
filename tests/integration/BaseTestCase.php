@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\integration;
 
-use Slim\App;
-use Slim\Http\Request;
-use Slim\Http\Response;
-use Slim\Http\Environment;
 use Psr\Http\Message\ResponseInterface;
+use Slim\App;
+use Slim\Http\Factory\DecoratedServerRequestFactory;
+use Slim\Psr7\Factory\ServerRequestFactory;
 
 class BaseTestCase extends \PHPUnit\Framework\TestCase
 {
@@ -19,39 +18,29 @@ class BaseTestCase extends \PHPUnit\Framework\TestCase
         string $requestUri,
         ?array $requestData = null
     ): ResponseInterface {
-        $environment = Environment::mock(
-            [
-                'REQUEST_METHOD' => $requestMethod,
-                'REQUEST_URI' => $requestUri
-            ]
-        );
+        // Decorated so controllers get Slim\Http\ServerRequest, as in production.
+        $request = new DecoratedServerRequestFactory(new ServerRequestFactory())
+            ->createServerRequest($requestMethod, $requestUri)
+            ->withHeader('Authorization', self::$jwt);
 
-        $request = Request::createFromEnvironment($environment);
-        $request = $request->withHeader('Authorization', self::$jwt);
+        parse_str($request->getUri()->getQuery(), $queryParams);
+        $request = $request->withQueryParams($queryParams);
 
         if (isset($requestData)) {
             $request = $request->withParsedBody($requestData);
         }
 
-        $baseDir = __DIR__ . '/../../';
-        $dotenv = \Dotenv\Dotenv::createUnsafeImmutable($baseDir);
-        $envFile = $baseDir . '.env';
-        if (file_exists($envFile)) {
-            $dotenv->load();
-        }
+        return $this->createApp()->handle($request);
+    }
 
-        $settings = require __DIR__ . '/../../src/App/Settings.php';
+    /**
+     * @return App<\Psr\Container\ContainerInterface|null>
+     */
+    private function createApp(): App
+    {
+        /** @var callable(): App<\Psr\Container\ContainerInterface|null> $createApp */
+        $createApp = require __DIR__ . '/../../src/App/App.php';
 
-        $app = new App($settings);
-
-        $container = $app->getContainer();
-
-        require __DIR__ . '/../../src/App/Dependencies.php';
-        require __DIR__ . '/../../src/App/Services.php';
-        require __DIR__ . '/../../src/App/Repositories.php';
-        require __DIR__ . '/../../src/App/Routes.php';
-        (require __DIR__ . '/../../src/App/Routes.php')($app);
-
-        return $app->process($request, new Response());
+        return $createApp();
     }
 }

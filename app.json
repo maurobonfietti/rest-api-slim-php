@@ -3,5 +3,5 @@
     "description": "Example of REST API with Slim PHP Framework.",
     "repository": "https://github.com/maurobonfietti/rest-api-slim-php",
     "logo": "https://raw.githubusercontent.com/maurobonfietti/rest-api-slim-php/main/extras/img/php-logo.jpg",
-    "keywords": ["php", "slim-micro-framework", "rest-api", "mysql", "slim3", "slim", "rest", "api"]
+    "keywords": ["php", "slim-micro-framework", "rest-api", "mysql", "slim4", "slim", "rest", "api"]
 }

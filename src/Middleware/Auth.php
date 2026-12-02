@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use Psr\Http\Message\ResponseInterface;
-use Slim\Http\Request;
-use Slim\Http\Response;
-use Slim\Route;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\MiddlewareInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 
-final class Auth extends Base
+final class Auth extends Base implements MiddlewareInterface
 {
-    public function __invoke(
-        Request $request,
-        Response $response,
-        Route $next
+    #[\Override]
+    public function process(
+        ServerRequestInterface $request,
+        RequestHandlerInterface $handler
     ): ResponseInterface {
         $jwtHeader = $request->getHeaderLine('Authorization');
         if (! $jwtHeader) {
@@ -28,6 +28,6 @@ final class Auth extends Base
         $object = (array) $request->getParsedBody();
         $object['decoded'] = $decoded;
 
-        return $next($request->withParsedBody($object), $response);
+        return $handler->handle($request->withParsedBody($object));
     }
 }

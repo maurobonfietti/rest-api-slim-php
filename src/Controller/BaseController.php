@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use Slim\Container;
+use Psr\Container\ContainerInterface;
 use Slim\Http\Response;
 
 abstract class BaseController
 {
-    public function __construct(protected Container $container)
+    public function __construct(protected ContainerInterface $container)
     {
     }
 
