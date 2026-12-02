@@ -7,14 +7,16 @@ use App\Repository\TaskRepository;
 use App\Repository\UserRepository;
 use Psr\Container\ContainerInterface;
 
-$container['user_repository'] = static fn (
-    ContainerInterface $container
-): UserRepository => new UserRepository($container->get('db'));
+return [
+    'user_repository' => static fn (
+        ContainerInterface $container
+    ): UserRepository => new UserRepository($container->get('db')),
 
-$container['task_repository'] = static fn (
-    ContainerInterface $container
-): TaskRepository => new TaskRepository($container->get('db'));
+    'task_repository' => static fn (
+        ContainerInterface $container
+    ): TaskRepository => new TaskRepository($container->get('db')),
 
-$container['note_repository'] = static fn (
-    ContainerInterface $container
-): NoteRepository => new NoteRepository($container->get('db'));
+    'note_repository' => static fn (
+        ContainerInterface $container
+    ): NoteRepository => new NoteRepository($container->get('db')),
+];

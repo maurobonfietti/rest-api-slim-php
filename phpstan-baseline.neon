@@ -1,7 +1,31 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Parameter \#1 \$container of class Slim\\App constructor expects array\|Psr\\Container\\ContainerInterface, mixed given\.$#'
+			message: '#^Cannot access offset ''displayErrorDetails'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/App/App.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$definitions of method DI\\ContainerBuilder\<DI\\Container\>\:\:addDefinitions\(\) expects array\|DI\\Definition\\Source\\DefinitionSource\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/App/App.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$definitions of method DI\\ContainerBuilder\<DI\\Container\>\:\:addDefinitions\(\) expects array\|DI\\Definition\\Source\\DefinitionSource\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/App/App.php
+
+		-
+			message: '#^Parameter \#3 \.\.\.\$definitions of method DI\\ContainerBuilder\<DI\\Container\>\:\:addDefinitions\(\) expects array\|DI\\Definition\\Source\\DefinitionSource\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/App/App.php
+
+		-
+			message: '#^Parameter \#4 \.\.\.\$definitions of method DI\\ContainerBuilder\<DI\\Container\>\:\:addDefinitions\(\) expects array\|DI\\Definition\\Source\\DefinitionSource\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/App/App.php
@@ -15,12 +39,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''db'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/App/Dependencies.php
-
-		-
-			message: '#^Cannot access offset ''errorHandler'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/App/Dependencies.php
 
@@ -32,12 +50,6 @@ parameters:
 
 		-
 			message: '#^Cannot access offset ''name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Dependencies.php
-
-		-
-			message: '#^Cannot access offset ''notFoundHandler'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: src/App/Dependencies.php
@@ -61,12 +73,6 @@ parameters:
 			path: src/App/Dependencies.php
 
 		-
-			message: '#^Cannot access offset ''redis_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Dependencies.php
-
-		-
 			message: '#^Cannot access offset ''url'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -75,12 +81,6 @@ parameters:
 		-
 			message: '#^Cannot access offset ''user'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Dependencies.php
-
-		-
-			message: '#^Cannot call method get\(\) on mixed\.$#'
-			identifier: method.nonObject
 			count: 1
 			path: src/App/Dependencies.php
 
@@ -115,24 +115,6 @@ parameters:
 			path: src/App/Dependencies.php
 
 		-
-			message: '#^Cannot access offset ''note_repository'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Repositories.php
-
-		-
-			message: '#^Cannot access offset ''task_repository'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Repositories.php
-
-		-
-			message: '#^Cannot access offset ''user_repository'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Repositories.php
-
-		-
 			message: '#^Parameter \#1 \$database of class App\\Repository\\NoteRepository constructor expects PDO, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -149,102 +131,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/App/Repositories.php
-
-		-
-			message: '#^Cannot call method add\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 5
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot call method delete\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot call method get\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 8
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot call method group\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 4
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot call method post\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 4
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot call method put\(\) on mixed\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/App/Routes.php
-
-		-
-			message: '#^Cannot access offset ''create_note_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''create_user_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''delete_note_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''delete_user_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''find_note_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''find_user_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''login_user_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''task_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''update_note_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
-
-		-
-			message: '#^Cannot access offset ''update_user_service'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/App/Services.php
 
 		-
 			message: '#^Parameter \#1 \$noteRepository of class App\\Service\\Note\\Create constructor expects App\\Repository\\NoteRepository, mixed given\.$#'
@@ -983,18 +869,6 @@ parameters:
 			identifier: assign.propertyType
 			count: 1
 			path: tests/integration/AuthLoginTest.php
-
-		-
-			message: '#^Parameter \#1 \$container of class Slim\\App constructor expects array\|Psr\\Container\\ContainerInterface, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/integration/BaseTestCase.php
-
-		-
-			message: '#^Trying to invoke mixed but it''s not a callable\.$#'
-			identifier: callable.nonCallable
-			count: 1
-			path: tests/integration/BaseTestCase.php
 
 		-
 			message: '#^Cannot access offset ''message'' on mixed\.$#'
